@@ -4,11 +4,13 @@ Kition Fonts: the open fonts Kition's kit editors serve to their engines.
 
 [Kition](https://kition.ai) · [Developer docs](https://developer.kition.ai)
 
-A kit's web build copies the files it needs from a checkout of this repository next to the kit,
-`../kition-fonts` (or `KITION_FONTS_DIR`), and its editor hands them to the engine's `addFont`
-before any document opens (rule E9 of the kition-sdk
-[engine contract](https://github.com/KitionAI/kition-sdk/blob/main/docs/platform/kits/engine.md)).
-A web build has no system fonts, so without them text in these scripts shows as boxes.
+Each folder below `fonts/` is one resource: its `resource.json` says its version and licence, and
+kition-sdk publishes it as one npm package (`@kition/resource-fonts-<folder>`). A kit names the
+folders it draws with in its `kit.json`, and kition-sdk's `tools/resources.mjs` writes their files,
+each with its SHA-256, into the kit's `resources.lock.json` from a checkout of this repository next
+to the kit, `../kition-fonts` (or `KITION_FONTS_DIR`). No kit has them in its engine or its own
+package: a machine keeps each file once for every kit
+([kit resources](https://github.com/KitionAI/kition-sdk/blob/main/docs/standards/kit-resources.md)).
 
 ## Fonts
 
@@ -33,6 +35,9 @@ A web build has no system fonts, so without them text in these scripts shows as 
 | Shippori Mincho | Regular | Japanese document text, without half-width katakana (old-style serif; Mincho) | [OFL-1.1](fonts/shippori-mincho/OFL.txt) |
 | Noto Sans Arabic | Regular (variable: weight, width) | Arabic, Persian, Urdu (sans) | [OFL-1.1](fonts/noto-sans-arabic/OFL.txt) |
 | NanumGothic | Regular | Korean Hangul, all 11,172 syllables; no Hanja (sans) | [OFL-1.1](fonts/nanum-gothic/OFL.txt) |
+| Inter (static) | Regular, Medium, Semi Bold, Bold, Italic: one file each, for an engine that reads no variable font | Latin, Cyrillic, Greek (sans) | [OFL-1.1](fonts/inter-static/OFL.txt) |
+| JetBrains Mono (static) | Regular | Latin, Cyrillic, Greek (monospace) | [OFL-1.1](fonts/jetbrains-mono-static/OFL.txt) |
+| Noto Serif | Regular | Latin, Cyrillic, Greek (serif) | [OFL-1.1](fonts/noto-serif/OFL.txt) |
 
 Each font's license file sits next to it in `fonts/<family>/`; Droid Sans Fallback also keeps its
 upstream `NOTICE`. `fonts/manifest.txt` lists every shared font file, one per line, with its family, style,
