@@ -12,16 +12,13 @@ fn read(file: &str) -> Vec<u8> {
     std::fs::read(root().join(file)).unwrap_or_else(|error| panic!("{file}: {error}"))
 }
 
-/// Exercise each catalogue entry with the same font-file checks.
-fn all_fonts() -> Vec<kition_fonts::Font> {
-    let shared = kition_fonts::fonts().unwrap();
-    let photo = kition_fonts::photo_fonts().unwrap();
-    for (fonts, directory) in [(&shared, "fonts"), (&photo, "photo/fonts")] {
-        for font in fonts {
-            assert!(Path::new(font.file).starts_with(directory), "{}", font.file);
-        }
+/// Every font listed, each in the folder `fonts/<group>/`.
+fn all_fonts() -> Vec<resource_checks::Font> {
+    let fonts = resource_checks::fonts().unwrap();
+    for font in &fonts {
+        assert!(Path::new(font.file).starts_with("fonts"), "{}", font.file);
     }
-    shared.into_iter().chain(photo).collect()
+    fonts
 }
 
 /// Licences the fonts may have: open, and none of them Adobe's (see README.md).
@@ -82,11 +79,26 @@ const ADOBE_NAME_EXCEPTIONS: &[(&str, &str)] = &[
     (PHOTO_TEXT, "http://www.adobe.com/type/"),
 ];
 
-const PHOTO_TEXT: &str = "photo/fonts/noto-sans-sc/NotoSansSC-Regular.otf";
+/// The names that credit Adobe in Source Sans 3 and Source Serif 4, which are Adobe's own open fonts and
+/// come for Doc, Layout and Vector: exactly these, and none in another font.
+fn adobe_names_of_source(file: &str) -> Vec<String> {
+    let Some((group, name)) = file.strip_prefix("fonts/").and_then(|file| file.strip_suffix(".ttf")?.split_once('/')) else {
+        return Vec::new();
+    };
+    let (version, copyright) = match group {
+        "source-sans-3" => ("3.052", "© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’"),
+        "source-serif-4" => ("4.005", "© 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’."),
+        _ => return Vec::new(),
+    };
+    let same = ["Adobe", "http://www.adobe.com/type", "Source is a trademark of Adobe in the United States and/or other countries.", copyright];
+    same.map(str::to_owned).into_iter().chain([format!("{version};ADBO;{name};ADOBE")]).collect()
+}
+
+const PHOTO_TEXT: &str = "fonts/noto-sans-sc/NotoSansSC-Regular.otf";
 
 #[test]
 fn photo_text_resolves_to_a_static_regular_face() {
-    let font = kition_fonts::photo_fonts().unwrap().into_iter().find(|font| font.file == PHOTO_TEXT).unwrap();
+    let font = resource_checks::fonts().unwrap().into_iter().find(|font| font.file == PHOTO_TEXT).unwrap();
     assert_eq!((font.family, font.style), ("Noto Sans SC", "Regular"));
     let bytes = read(font.file);
     let face = ttf_parser::Face::parse(&bytes, 0).unwrap();
@@ -104,7 +116,8 @@ fn every_font_has_the_family_it_is_listed_as_and_no_adobe_name() {
         let face = ttf_parser::Face::parse(&bytes, 0).unwrap();
         let names: Vec<String> = face.names().into_iter().filter_map(|name| name.to_string()).collect();
         assert!(names.iter().any(|name| name == font.family), "{}: {names:?}", font.file);
-        let excepted = |name: &String| ADOBE_NAME_EXCEPTIONS.contains(&(font.file, name.as_str()));
+        let source = adobe_names_of_source(font.file);
+        let excepted = |name: &String| ADOBE_NAME_EXCEPTIONS.contains(&(font.file, name.as_str())) || source.contains(name);
         let joined = names.iter().filter(|name| !excepted(name)).cloned().collect::<Vec<_>>().join(" ").to_lowercase();
         for banned in ["adobe", "source han", "noto sans cjk", "noto serif cjk"] {
             assert!(!joined.contains(banned), "{} names {banned}", font.file);
@@ -117,11 +130,12 @@ fn every_font_has_the_family_it_is_listed_as_and_no_adobe_name() {
 #[test]
 fn every_adobe_name_exception_is_a_name_of_a_listed_font() {
     let fonts = all_fonts();
-    for (file, name) in ADOBE_NAME_EXCEPTIONS {
-        assert!(fonts.iter().any(|font| font.file == *file), "{file} is not in the manifest");
+    let source = fonts.iter().flat_map(|font| adobe_names_of_source(font.file).into_iter().map(|name| (font.file, name)));
+    for (file, name) in ADOBE_NAME_EXCEPTIONS.iter().map(|&(file, name)| (file, name.to_owned())).chain(source) {
+        assert!(fonts.iter().any(|font| font.file == file), "{file} is not in the manifest");
         let bytes = read(file);
         let face = ttf_parser::Face::parse(&bytes, 0).unwrap();
-        assert!(face.names().into_iter().filter_map(|n| n.to_string()).any(|n| n == *name), "{file} has no name {name:?}");
+        assert!(face.names().into_iter().filter_map(|n| n.to_string()).any(|n| n == name), "{file} has no name {name:?}");
     }
 }
 

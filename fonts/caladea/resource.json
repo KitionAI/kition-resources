@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Caladea",
+  "authors": "Andrés Torresi, Carolina Giovagnoli (Huerta Tipográfica) and the Caladea Project Authors",
+  "source": "https://github.com/huertatipografica/Caladea",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

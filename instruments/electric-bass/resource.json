@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "title": "Electric bass",
+  "authors": "Karoryfer Samples",
+  "source": "https://github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+  "changes": "notes were chosen, tuned, levelled, cut and encoded as Opus; the table of what each recording is (`electricBass.json`) is Kition's.",
+  "license": {
+    "id": "CC0-1.0",
+    "text": "LICENSE.txt"
+  }
+}

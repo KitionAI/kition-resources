@@ -1,6 +1,5 @@
-//! The fonts Kition's kit editors serve to their engines at run time (kition-sdk engine contract E9, `addFont`),
-//! as listed in `fonts/manifest.txt`. The files themselves are what a kit's web build copies; this
-//! crate only reads the manifest, so the checks in `tests/` can assert on every entry.
+//! The fonts in `fonts/`, as `fonts/manifest.txt` lists them. The kits of Kition take the files themselves;
+//! this crate only reads the list, so the checks in `tests/` can assert on every entry.
 
 /// One font file of the manifest.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -27,11 +26,6 @@ pub fn fonts() -> Result<Vec<Font>, String> {
     parse_manifest(MANIFEST)
 }
 
-/// Additional fonts for native Photo builds, in the same format as the shared manifest.
-pub fn photo_fonts() -> Result<Vec<Font>, String> {
-    parse_manifest(include_str!("../photo/fonts/manifest.txt"))
-}
-
 fn parse_manifest(manifest: &'static str) -> Result<Vec<Font>, String> {
     manifest
         .lines()
@@ -51,8 +45,7 @@ fn parse_manifest(manifest: &'static str) -> Result<Vec<Font>, String> {
 mod tests {
     #[test]
     fn the_manifest_parses() {
-        let mut fonts = super::fonts().unwrap();
-        fonts.extend(super::photo_fonts().unwrap());
+        let fonts = super::fonts().unwrap();
         assert!(!fonts.is_empty());
         assert!(fonts.iter().all(|font| font.sha256.len() == 64 && font.source.starts_with("https://")));
     }

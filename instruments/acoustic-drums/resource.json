@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "title": "Acoustic drums",
+  "authors": "Versilian Studios and Karoryfer Samples",
+  "source": "https://github.com/sfzinstruments/virtuosity_drums",
+  "changes": "notes were chosen, tuned, levelled, cut and encoded as Opus; the table of what each recording is (`acousticDrums.json`) is Kition's.",
+  "license": {
+    "id": "CC0-1.0",
+    "text": "LICENSE.txt"
+  }
+}

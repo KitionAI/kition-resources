@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "BIZ UDMincho",
+  "authors": "Type Bank Co., Morisawa Inc. and the BIZ UDMincho Project Authors",
+  "source": "https://github.com/googlefonts/morisawa-biz-ud-mincho",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

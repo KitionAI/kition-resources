@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Shippori Mincho",
+  "authors": "FONTDASU and the Shippori Mincho Project Authors; its kanji by ButTaiwan (Genryu Mincho) after Adobe (Source Han Serif)",
+  "source": "https://github.com/fontdasu/ShipporiMincho",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

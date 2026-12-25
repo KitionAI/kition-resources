@@ -1,8 +1,19 @@
 # Attribution
 
+## Fonts
+
 | File | Family | Author | Source | Licence |
 | --- | --- | --- | --- | --- |
-| `photo/fonts/noto-sans-sc/NotoSansSC-Regular.otf` | Noto Sans SC Regular (native Photo) | © 2014–2021 Adobe, developed with Google | [Upstream regional OTF, Sans2.004](https://github.com/notofonts/noto-cjk/blob/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf) | OFL-1.1 (upstream [LICENSE](https://github.com/notofonts/noto-cjk/blob/523d033d6cb47f4a80c58a35753646f5c3608a78/LICENSE) copied to `photo/fonts/noto-sans-sc/OFL.txt`) |
+| `fonts/noto-sans-sc/NotoSansSC-Regular.otf` | Noto Sans SC Regular | © 2014–2021 Adobe, developed with Google | [Upstream regional OTF, Sans2.004](https://github.com/notofonts/noto-cjk/blob/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf) | OFL-1.1 (upstream [LICENSE](https://github.com/notofonts/noto-cjk/blob/523d033d6cb47f4a80c58a35753646f5c3608a78/LICENSE) copied to `fonts/noto-sans-sc/OFL.txt`) |
+| `documents/fonts/source-sans-3/SourceSans3-Regular.ttf` | Source Sans 3 | Paul D. Hunt for Adobe; copyright 2010-2024 Adobe, Reserved Font Name "Source", version 3.052 | [Pinned source](https://github.com/adobe-fonts/source-sans/releases/download/3.052R/TTF-source-sans-3.052R.zip), `TTF/SourceSans3-Regular.ttf` | OFL-1.1 (`documents/fonts/source-sans-3/OFL.txt`) |
+| `documents/fonts/source-sans-3/SourceSans3-It.ttf` | Source Sans 3 | Paul D. Hunt for Adobe; copyright 2010-2024 Adobe, Reserved Font Name "Source", version 3.052 | [Pinned source](https://github.com/adobe-fonts/source-sans/releases/download/3.052R/TTF-source-sans-3.052R.zip), `TTF/SourceSans3-It.ttf` | OFL-1.1 (`documents/fonts/source-sans-3/OFL.txt`) |
+| `documents/fonts/source-sans-3/SourceSans3-Semibold.ttf` | Source Sans 3 | Paul D. Hunt for Adobe; copyright 2010-2024 Adobe, Reserved Font Name "Source", version 3.052 | [Pinned source](https://github.com/adobe-fonts/source-sans/releases/download/3.052R/TTF-source-sans-3.052R.zip), `TTF/SourceSans3-Semibold.ttf` | OFL-1.1 (`documents/fonts/source-sans-3/OFL.txt`) |
+| `documents/fonts/source-sans-3/SourceSans3-Bold.ttf` | Source Sans 3 | Paul D. Hunt for Adobe; copyright 2010-2024 Adobe, Reserved Font Name "Source", version 3.052 | [Pinned source](https://github.com/adobe-fonts/source-sans/releases/download/3.052R/TTF-source-sans-3.052R.zip), `TTF/SourceSans3-Bold.ttf` | OFL-1.1 (`documents/fonts/source-sans-3/OFL.txt`) |
+| `documents/fonts/source-serif-4/SourceSerif4-Regular.ttf` | Source Serif 4 | Frank Grießhammer for Adobe; copyright 2014-2023 Adobe, Reserved Font Name "Source", version 4.005 | [Pinned source](https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip), `source-serif-4.005_Desktop/TTF/SourceSerif4-Regular.ttf` | OFL-1.1 (`documents/fonts/source-serif-4/OFL.txt`) |
+| `documents/fonts/source-serif-4/SourceSerif4-It.ttf` | Source Serif 4 | Frank Grießhammer for Adobe; copyright 2014-2023 Adobe, Reserved Font Name "Source", version 4.005 | [Pinned source](https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip), `source-serif-4.005_Desktop/TTF/SourceSerif4-It.ttf` | OFL-1.1 (`documents/fonts/source-serif-4/OFL.txt`) |
+| `documents/fonts/source-serif-4/SourceSerif4-Semibold.ttf` | Source Serif 4 | Frank Grießhammer for Adobe; copyright 2014-2023 Adobe, Reserved Font Name "Source", version 4.005 | [Pinned source](https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip), `source-serif-4.005_Desktop/TTF/SourceSerif4-Semibold.ttf` | OFL-1.1 (`documents/fonts/source-serif-4/OFL.txt`) |
+| `documents/fonts/source-serif-4/SourceSerif4-Bold.ttf` | Source Serif 4 | Frank Grießhammer for Adobe; copyright 2014-2023 Adobe, Reserved Font Name "Source", version 4.005 | [Pinned source](https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip), `source-serif-4.005_Desktop/TTF/SourceSerif4-Bold.ttf` | OFL-1.1 (`documents/fonts/source-serif-4/OFL.txt`) |
+| `documents/fonts/source-serif-4/SourceSerif4-BoldIt.ttf` | Source Serif 4 | Frank Grießhammer for Adobe; copyright 2014-2023 Adobe, Reserved Font Name "Source", version 4.005 | [Pinned source](https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip), `source-serif-4.005_Desktop/TTF/SourceSerif4-BoldIt.ttf` | OFL-1.1 (`documents/fonts/source-serif-4/OFL.txt`) |
 | `fonts/smiley-sans/SmileySans-Oblique.otf` | Smiley Sans | atelierAnchor | [Pinned source](https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip) | OFL-1.1 (`fonts/smiley-sans/OFL.txt`) |
 | `fonts/screen-sans-sc/ScreenSansSC-Bold.otf` | Screen Sans SC | IBM Corp. GB 2312 subset of IBM Plex Sans SC, renamed under the OFL | [Pinned source](https://github.com/IBM/plex/blob/ba3013d72a8419a22c758cc51c44e04ac7ea565b/packages/plex-sans-sc/fonts/complete/otf/unhinted/IBMPlexSansSC-Bold.otf) | OFL-1.1 (`fonts/screen-sans-sc/OFL.txt`) |
 | `fonts/screen-sans-sc/ScreenSansSC-Regular.otf` | Screen Sans SC | IBM Corp. GB 2312 subset of IBM Plex Sans SC, renamed under the OFL | [Pinned source](https://github.com/IBM/plex/blob/ba3013d72a8419a22c758cc51c44e04ac7ea565b/packages/plex-sans-sc/fonts/complete/otf/unhinted/IBMPlexSansSC-Regular.otf) | OFL-1.1 (`fonts/screen-sans-sc/OFL.txt`) |
@@ -44,11 +55,11 @@
 | `fonts/jetbrains-mono-static/JetBrainsMono-Regular.ttf` | JetBrains Mono | JetBrains, Philipp Nurullin, Konstantin Bulenkov; copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | JetBrains/JetBrainsMono commit `02bb50b082dad9ef8a0f33ac393839202b760223`, `fonts/ttf/JetBrainsMono-Regular.ttf` | OFL-1.1 (`fonts/jetbrains-mono-static/OFL.txt`) |
 | `fonts/noto-serif/NotoSerif-Regular.ttf` | Noto Serif | Monotype Design Team, for Google; copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic) | notofonts/notofonts.github.io commit `28b15b4b43b7bed62b5cf6e6b0b5ff5846270535`, `fonts/NotoSerif/unhinted/ttf/NotoSerif-Regular.ttf` | OFL-1.1 (`fonts/noto-serif/OFL.txt`) |
 
-"Droid" is a trademark of Google and may be registered in certain jurisdictions. Ma Shan Zheng's font names a trademark of zhongqifont shanghai. "BIZ UDPGothic" and "BIZ UDMincho" are trademarks of Morisawa Inc. "Noto" is a trademark of Google LLC. Source Han Serif is Adobe's. "NanumGothic" is a registered trademark of NHN Corporation (now Naver).
+"Droid" is a trademark of Google and may be registered in certain jurisdictions. Ma Shan Zheng's font names a trademark of zhongqifont shanghai. "BIZ UDPGothic" and "BIZ UDMincho" are trademarks of Morisawa Inc. "Noto" is a trademark of Google LLC. "Source" is a trademark of Adobe in the United States and/or other countries. Source Han Serif is Adobe's. "NanumGothic" is a registered trademark of NHN Corporation (now Naver).
 
 The OFL fonts are unmodified; only the variable fonts' file names differ from the source's (no brackets, so a web build can serve them by URL). Tinos' `OFL.txt` is not in google/fonts' directory at that commit; it is the project's own, from googlefonts/tinos commit `3b4482a99b80ea5fc75f187b1be3120a3f5905b3`. BIZ UDPGothic's `OFL.txt` is the one in google/fonts; its copyright line names the morisawa-biz-ud-mincho repository, as upstream's does (the font's own copyright notice names morisawa-biz-ud-gothic).
 
-Shippori Mincho is the one font in the shared catalogue derived from an Adobe design, by owner decision (2026-11-17).
+Shippori Mincho derives from an Adobe design and is here by owner decision (2026-11-17).
 Its upstream README says its kanji are Genryu Mincho's, lightly modified (rounded stroke ends), and
 that Genryu Mincho is a derivative of Source Han Serif; both are OFL-1.1. Its kana, Latin and
 symbols are FONTDASU's own. Its `OFL.txt` reserves no font name.
@@ -56,3 +67,20 @@ symbols are FONTDASU's own. Its `OFL.txt` reserves no font name.
 NanumGothic is drawn by Sandoll Communications for NHN; nothing in it comes from an Adobe design.
 Its licence description (name 13) reads "NHN Corporation", not a licence; the licence is NHN's
 `OFL.txt` from the same google/fonts directory; Naver's licence page, linked from its download page, states the same OFL-1.1.
+
+## Instruments
+
+The recordings in `instruments/` are made by `tools/instruments` from these, all given to the public domain
+by their authors (CC0 1.0): notes were chosen, tuned, levelled, cut and encoded as Opus. The `.json` beside
+each sound is Kition's.
+
+| Folder | Authors | Source |
+| --- | --- | --- |
+| `instruments/piano`, `instruments/zither` | Versilian Studios and the VCSL contributors | https://github.com/sgossner/VCSL |
+| `instruments/strings`, `instruments/flute` | Versilian Studios | https://github.com/sgossner/VSCO-2-CE |
+| `instruments/acoustic-drums` | Versilian Studios and Karoryfer Samples | https://github.com/sfzinstruments/virtuosity_drums |
+| `instruments/electric-bass` | Karoryfer Samples | https://github.com/sfzinstruments/karoryfer.black-and-blue-basses |
+| `instruments/fiddle` | The aliexpress-erhu project (sfzinstruments) | https://github.com/sfzinstruments/aliexpress-erhu |
+| `instruments/guitar` | The FreePats project | https://github.com/freepats/spanish-classical-guitar |
+
+`tools/instruments/sources.txt` lists every recording that was used.

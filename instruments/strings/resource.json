@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "title": "String section",
+  "authors": "Versilian Studios",
+  "source": "https://github.com/sgossner/VSCO-2-CE",
+  "changes": "notes were chosen, tuned, levelled, cut and encoded as Opus; the table of what each recording is (`strings.json`) is Kition's.",
+  "license": {
+    "id": "CC0-1.0",
+    "text": "LICENSE.txt"
+  }
+}

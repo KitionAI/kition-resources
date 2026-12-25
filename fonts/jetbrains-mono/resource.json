@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "JetBrains Mono",
+  "authors": "Philipp Nurullin, Konstantin Bulenkov and the JetBrains Mono Project Authors",
+  "source": "https://github.com/JetBrains/JetBrainsMono",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

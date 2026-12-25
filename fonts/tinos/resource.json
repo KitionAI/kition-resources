@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Tinos",
+  "authors": "Steve Matteson and the Tinos Project Authors",
+  "source": "https://github.com/googlefonts/tinos",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

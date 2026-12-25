@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Smiley Sans",
+  "authors": "atelierAnchor",
+  "source": "https://github.com/atelier-anchor/smiley-sans",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

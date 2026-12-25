@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Ma Shan Zheng",
+  "authors": "Ma ShanZheng (ZhongQi) and the Ma Shan Zheng Project Authors",
+  "source": "https://github.com/googlefonts/mashanzheng",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

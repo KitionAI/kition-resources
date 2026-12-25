@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Noto Sans Arabic",
+  "authors": "Monotype Design Team, Nadine Chahine, Nizar Qandah, Khaled Hosny and the Noto Project Authors",
+  "source": "https://github.com/notofonts/arabic",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

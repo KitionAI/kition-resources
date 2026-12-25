@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "title": "Noto Sans SC",
+  "authors": "Adobe, with Google",
+  "source": "https://github.com/notofonts/noto-cjk",
+  "license": {
+    "id": "OFL-1.1",
+    "text": "OFL.txt"
+  }
+}

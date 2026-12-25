@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Bricolage Grotesque",
+  "authors": "Mathieu Triay and the Bricolage Grotesque Project Authors",
+  "source": "https://github.com/ateliertriay/bricolage",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

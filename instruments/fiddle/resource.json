@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "title": "Two-string fiddle",
+  "authors": "The aliexpress-erhu project (sfzinstruments)",
+  "source": "https://github.com/sfzinstruments/aliexpress-erhu",
+  "changes": "notes were chosen, tuned, levelled, cut and encoded as Opus; the table of what each recording is (`fiddle.json`) is Kition's.",
+  "license": {
+    "id": "CC0-1.0",
+    "text": "LICENSE.txt"
+  }
+}

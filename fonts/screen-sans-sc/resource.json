@@ -1,5 +1,9 @@
 {
   "version": "1.0.0",
+  "title": "Screen Sans SC",
+  "authors": "IBM Corp. (IBM Plex Sans SC)",
+  "source": "https://github.com/IBM/plex",
+  "changes": "it is IBM Plex Sans SC with only the characters of GB 2312, under another name, as its license asks.",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

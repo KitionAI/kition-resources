@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Droid Sans Fallback",
+  "authors": "Ascender Corporation for Google, and the Android Open Source Project",
+  "source": "https://android.googlesource.com/platform/frameworks/base/+/android-6.0.1_r81/data/fonts/",
   "license": {
     "id": "Apache-2.0",
     "text": "NOTICE.txt"

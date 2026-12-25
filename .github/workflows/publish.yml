@@ -1,0 +1,63 @@
+name: Publish
+# Publishes the resources on npm, one package for each folder <kind>/<name>:
+# @kition/resource-<kind>-<name>, with the folder's files, their licence and a README that says whose
+# they are. A kit has none of these files, in its repository or its packages, only a list that names
+# the package and the SHA-256 of each; kition, Kition Desktop's build and kition-sdk's bundles take
+# them from here. So a new or changed resource is published before the kits that use it.
+#
+# A resource has a version of its own, in its resource.json, that rises when a file of it changes: a
+# run publishes what npm lacks, which is nothing most of the time, and stops before it publishes
+# anything when npm has a version with other files. Run again after a failure, it publishes what is
+# left. kition-sdk's tools/publish-resources.mjs does the work.
+#
+# Started by hand only (Actions tab, or gh workflow run publish.yml). Inputs: scope (default @kition;
+# any other, such as @kitionstage, is a rehearsal and publishes with the secret NPM_TOKEN_STAGE);
+# publish (false: the packages are packed and listed, and nothing is published).
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: The npm scope to publish to (@kition, or @kitionstage for a rehearsal)
+        required: false
+        default: '@kition'
+        type: string
+      publish:
+        description: Publish what npm lacks; without it the packages are only packed and listed
+        required: false
+        default: true
+        type: boolean
+permissions: {}
+concurrency:
+  group: publish-${{ inputs.scope || '@kition' }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    # A name's first publish shows only npm's placeholder for several minutes.
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      # npm provenance: npm shows the commit and the run each package comes from.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: kition-resources
+      - name: Check out kition-sdk, for its tools
+        uses: actions/checkout@v7
+        with:
+          repository: KitionAI/kition-sdk
+          ref: main
+          path: kition-sdk
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.1'
+          registry-url: https://registry.npmjs.org
+      - name: Publish what npm lacks
+        env:
+          KITION_NPM_SCOPE: ${{ inputs.scope || '@kition' }}
+          NODE_AUTH_TOKEN: ${{ (inputs.scope || '@kition') == '@kition' && secrets.NPM_TOKEN || secrets.NPM_TOKEN_STAGE }}
+          HOW: ${{ inputs.publish && '--provenance' || '--dry-run' }}
+        run: |
+          set -euo pipefail
+          node kition-sdk/tools/publish-resources.mjs --from kition-resources --registry https://registry.npmjs.org/ "$HOW" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "title": "Source Sans 3",
+  "authors": "Paul D. Hunt for Adobe",
+  "source": "https://github.com/adobe-fonts/source-sans",
+  "license": {
+    "id": "OFL-1.1",
+    "text": "OFL.txt"
+  }
+}

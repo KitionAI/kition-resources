@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Noto Color Emoji",
+  "authors": "Google",
+  "source": "https://github.com/googlefonts/noto-emoji",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

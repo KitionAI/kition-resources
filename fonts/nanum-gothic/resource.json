@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Nanum Gothic",
+  "authors": "Sandoll Communications Inc. for NHN Corporation (now Naver)",
+  "source": "https://hangeul.naver.com/font",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

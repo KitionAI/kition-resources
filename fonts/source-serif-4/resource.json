@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "title": "Source Serif 4",
+  "authors": "Frank Grießhammer for Adobe",
+  "source": "https://github.com/adobe-fonts/source-serif",
+  "license": {
+    "id": "OFL-1.1",
+    "text": "OFL.txt"
+  }
+}

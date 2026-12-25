@@ -1,0 +1,2 @@
+The recordings of a classical guitar in this folder are made from recordings that their authors gave to the public
+domain (CC0 1.0, LICENSE.txt): https://github.com/freepats/spanish-classical-guitar

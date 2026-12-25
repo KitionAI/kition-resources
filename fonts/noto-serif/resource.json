@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Noto Serif",
+  "authors": "Monotype Design Team and the Noto Project Authors",
+  "source": "https://github.com/notofonts/latin-greek-cyrillic",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

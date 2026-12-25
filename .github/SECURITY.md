@@ -13,7 +13,7 @@
 
 Do not open a public issue for a suspected vulnerability.
 
-Use [GitHub private vulnerability reporting](https://github.com/KitionAI/kition-fonts/security/advisories/new)
+Use [GitHub private vulnerability reporting](https://github.com/KitionAI/kition-resources/security/advisories/new)
 for this repository. If that option is unavailable, email `support@kition.ai` with:
 
 - the affected package and version;

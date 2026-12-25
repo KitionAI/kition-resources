@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "title": "Classical guitar",
+  "authors": "The FreePats project",
+  "source": "https://github.com/freepats/spanish-classical-guitar",
+  "changes": "notes were chosen, tuned, levelled, cut and encoded as Opus; the table of what each recording is (`guitar.json`) is Kition's.",
+  "license": {
+    "id": "CC0-1.0",
+    "text": "LICENSE.txt"
+  }
+}

@@ -1,5 +1,8 @@
 {
   "version": "1.0.0",
+  "title": "Cousine",
+  "authors": "Steve Matteson and the Cousine Project Authors",
+  "source": "https://github.com/googlefonts/cousine",
   "license": {
     "id": "OFL-1.1",
     "text": "OFL.txt"

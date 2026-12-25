@@ -1,16 +1,29 @@
-# Kition Fonts
+# Kition Resources
 
-Kition Fonts: the open fonts Kition's kit editors serve to their engines.
+Kition Resources: the open fonts and the recordings of instruments that the kits of Kition use.
 
 [Kition](https://kition.ai) · [Developer docs](https://developer.kition.ai)
 
-Each folder below `fonts/` is one resource: its `resource.json` says its version and licence, and
-kition-sdk publishes it as one npm package (`@kition/resource-fonts-<folder>`). A kit names the
-folders it draws with in its `kit.json`, and kition-sdk's `tools/resources.mjs` writes their files,
-each with its SHA-256, into the kit's `resources.lock.json` from a checkout of this repository next
-to the kit, `../kition-fonts` (or `KITION_FONTS_DIR`). No kit has them in its engine or its own
-package: a machine keeps each file once for every kit
+A folder `<kind>/<name>/` is one resource: its files, their license, and a `resource.json` that says its
+version and whose it is. It is one npm package, `@kition/resource-<kind>-<name>`. A kit names the ones it
+uses in its `kit.json`, and kition-sdk's `tools/resources.mjs` writes their files, each with its SHA-256,
+into the kit's `resources.lock.json` from a checkout of this repository next to the kit,
+`../kition-resources` (or `KITION_RESOURCES_DIR`). A kit keeps no resource in its own repository or its
+packages, and a computer keeps each file once for every kit
 ([kit resources](https://github.com/KitionAI/kition-sdk/blob/main/docs/standards/kit-resources.md)).
+
+| Folder | What is in it |
+| --- | --- |
+| `fonts/` | Fonts, listed in [`fonts/manifest.txt`](fonts/manifest.txt) |
+| `instruments/` | Recordings of instruments: a sound file, and a table of what lies where in it |
+
+To add one, make its folder with the files, the text of their license and `resource.json`, and add its
+rows here. Raise the `version` in `resource.json` when a file of the folder changes, and only then.
+
+## Publishing
+
+The workflow [Publish](.github/workflows/publish.yml), started by hand, publishes on npm what npm lacks of
+these folders. A new or changed resource is published before the kits that use it.
 
 ## Fonts
 
@@ -38,9 +51,12 @@ package: a machine keeps each file once for every kit
 | Inter (static) | Regular, Medium, Semi Bold, Bold, Italic: one file each, for an engine that reads no variable font | Latin, Cyrillic, Greek (sans) | [OFL-1.1](fonts/inter-static/OFL.txt) |
 | JetBrains Mono (static) | Regular | Latin, Cyrillic, Greek (monospace) | [OFL-1.1](fonts/jetbrains-mono-static/OFL.txt) |
 | Noto Serif | Regular | Latin, Cyrillic, Greek (serif) | [OFL-1.1](fonts/noto-serif/OFL.txt) |
+| Noto Sans SC | Regular | Simplified Chinese (sans), for Photo | [OFL-1.1](fonts/noto-sans-sc/OFL.txt) |
+| Source Sans 3 | Regular, Italic, Semibold, Bold | Latin, Cyrillic, Greek (sans), for the default styles of Doc, Layout and Vector | [OFL-1.1](fonts/source-sans-3/OFL.txt) |
+| Source Serif 4 | Regular, Italic, Semibold, Bold, Bold Italic | Latin, Cyrillic, Greek (serif), for the same | [OFL-1.1](fonts/source-serif-4/OFL.txt) |
 
 Each font's license file sits next to it in `fonts/<family>/`; Droid Sans Fallback also keeps its
-upstream `NOTICE`. `fonts/manifest.txt` lists every shared font file, one per line, with its family, style,
+upstream `NOTICE`. `fonts/manifest.txt` lists every font file, one per line, with its family, style,
 scripts, license, license file, SHA-256 and pinned source (its header comment names the fields).
 [ATTRIBUTION.md](ATTRIBUTION.md) names each font's authors and the exact source it came from.
 
@@ -53,31 +69,37 @@ draw on Source Han letterforms. Hanazono Mincho's OFL option reserves its name, 
 state a license. Google Fonts' only Simplified Chinese serif is Noto Serif SC (Source Han Serif).
 
 The Japanese faces are BIZ UDPGothic and BIZ UDMincho, drawn by Type Bank and Morisawa, and
-Shippori Mincho, drawn by FONTDASU. In the shared catalogue, Shippori Mincho is the one exception to the no-Adobe rule below
+Shippori Mincho, drawn by FONTDASU. Shippori Mincho is an exception to the no-Adobe rule below
 (owner decision, 2026-11-17): its kana are FONTDASU's own, but its kanji come from Genryu Mincho, which
 is derived from Adobe's Source Han Serif. It has no half-width katakana; BIZ UDMincho has them.
 
 The Korean face is NanumGothic (Nanum Gothic), drawn by Sandoll Communications for NHN (now Naver).
-Its licence description names NHN instead of the licence, so its OFL comes from the `OFL.txt` beside
-it; the licence test lists that exception by file. The OFL reserves the name "NanumGothic" (and
+Its license description names NHN instead of the license, so its OFL comes from the `OFL.txt` beside
+it; the license test lists that exception by file. The OFL reserves the name "NanumGothic" (and
 "Nanum"), so a modified or subset copy must be renamed.
 
-## Native Photo text
+## Instruments
 
-Photo can load **Noto Sans SC Regular** (weight 400, face index 0) from
-`photo/fonts/noto-sans-sc/NotoSansSC-Regular.otf` and distribute the adjacent `OFL.txt`.
-This is the upstream Simplified Chinese regional OTF, 8,331,336 bytes for one static weight.
-The [Photo manifest](photo/fonts/manifest.txt) uses the shared eight-field format and repository-relative paths.
-Photo opts in explicitly because other kits restrict Adobe-derived faces and bundle size.
+| Folder | What plays | Made from | License |
+| --- | --- | --- | --- |
+| `piano`, `zither` | A grand piano; a zither | [sgossner/VCSL](https://github.com/sgossner/VCSL) | CC0-1.0 |
+| `strings`, `flute` | A string section; a flute | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) | CC0-1.0 |
+| `acoustic-drums` | A drum kit | [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | CC0-1.0 |
+| `electric-bass` | An electric bass | [sfzinstruments/karoryfer.black-and-blue-basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses) | CC0-1.0 |
+| `fiddle` | A two-string fiddle | [sfzinstruments/aliexpress-erhu](https://github.com/sfzinstruments/aliexpress-erhu) | CC0-1.0 |
+| `guitar` | A classical guitar | [freepats/spanish-classical-guitar](https://github.com/freepats/spanish-classical-guitar) | CC0-1.0 |
+
+[`tools/instruments`](tools/instruments/README.md) makes them from those recordings and measures them.
 
 ## Rules
 
-- Only open licenses whose terms are proven by the source: Apache-2.0, OFL-1.1, or MIT.
-- The shared catalogue excludes Adobe fonts and derivatives: no Source Han, Source Sans, or Source
-  Serif, and no Noto CJK, which is Source Han renamed. Some kit repositories forbid them outright.
-  The one exception is Shippori Mincho, by owner decision; the test that checks names lists it by
-  file and name. The Photo catalogue permits the Noto Sans SC Regular file requested for native Photo text.
-- Every file has a manifest line, its license file next to it, and an attribution row.
+- Only open licenses whose terms are proven by the source: Apache-2.0, OFL-1.1, or MIT for a font, CC0-1.0 for
+  a recording.
+- Nothing from Adobe or derived from its designs, but for these four, each by the owner's decision: Shippori
+  Mincho, Noto Sans SC (which Photo uses), Source Sans 3 and Source Serif 4 (which Doc, Layout and Vector
+  use). So no Source Han and no Noto CJK, which is Source Han renamed. The test that checks names lists the
+  four by file and name. A kit that wants none of them names none.
+- Every font has a manifest line, its license file next to it, and an attribution row.
 
 ## Build and test
 
@@ -85,11 +107,36 @@ Photo opts in explicitly because other kits restrict Adobe-derived faces and bun
 cargo test
 ```
 
-The tests check both catalogues for file checksums, licenses, family names, permitted Adobe credits,
-and script coverage. Every Simplified Chinese face covers all 3,755 characters of GB 2312 level 1.
+The tests check every font's checksum, license, family name, permitted Adobe credits and script coverage,
+and that every folder is whole. Every Simplified Chinese face covers all 3,755 characters of GB 2312 level 1.
+
+<!-- kition-family:begin (generated by kition-sdk from templates/community/repositories.json, its family; edit the data there, not this text) -->
+## The Kition family
+
+Kition is the open pro suite for AI: 16 kits, editors that people and AI agents use on the same files, and the products around them ([all repositories](https://github.com/KitionAI)).
+
+| Product | What it is | Links |
+| --- | --- | --- |
+| Kition Desktop | The open pro suite for AI: 16 editors and an agent in one desktop app | [GitHub](https://github.com/KitionAI/kition) · [kition.ai](https://kition.ai) |
+| Kition Showcase | Sample files for every kit | [GitHub](https://github.com/KitionAI/kition-showcase) · [kition.ai/showcase](https://kition.ai/showcase) |
+| Kition SDK | Put Kition's editors in your product, and give the same files to your AI agent | [GitHub](https://github.com/KitionAI/kition-sdk) · [developer.kition.ai](https://developer.kition.ai) |
+| `kition` command line | Install kits on demand and run them for your agent: `npx @kition/cli` | [developer.kition.ai](https://developer.kition.ai) · [Guide](https://github.com/KitionAI/kition-sdk/blob/main/docs/sdk/cli.md) |
+| Kition One | A self-hosted team workspace built on Kition's kits, with real-time co-editing | [one.kition.ai](https://one.kition.ai) |
+| Kit Harness Protocol (KHP) | The open protocol between a kit and its host | [GitHub](https://github.com/kitharness/kitharness) · [kitharness.org](https://kitharness.org) |
+| Kition Tessera | The design system for kits | [GitHub](https://github.com/KitionAI/kition-tessera) · [tessera.kition.ai](https://tessera.kition.ai) |
+| Kition Universe | A 3D map of the kits and what they make | [GitHub](https://github.com/KitionAI/kition-universe) · [universe.kition.ai](https://universe.kition.ai) |
+| **Kition Resources** | The open fonts and the recordings of instruments the editors use | [GitHub](https://github.com/KitionAI/kition-resources) |
+
+| Product line | Kits |
+| --- | --- |
+| Office | [Note](https://github.com/KitionAI/kition-note) · [Table](https://github.com/KitionAI/kition-table) · [Board](https://github.com/KitionAI/kition-board) · [Doc](https://github.com/KitionAI/kition-doc) · [Sheet](https://github.com/KitionAI/kition-sheet) · [Slide](https://github.com/KitionAI/kition-slide) · [PDF](https://github.com/KitionAI/kition-pdf) · [HTML](https://github.com/KitionAI/kition-html) |
+| Design | [Photo](https://github.com/KitionAI/kition-photo) · [Vector](https://github.com/KitionAI/kition-vector) · [Layout](https://github.com/KitionAI/kition-layout) · [Design](https://github.com/KitionAI/kition-design) |
+| Media | [Film](https://github.com/KitionAI/kition-film) · [Motion](https://github.com/KitionAI/kition-motion) |
+| Engineering | [CAD](https://github.com/KitionAI/kition-cad) · [Scene](https://github.com/KitionAI/kition-scene) |
+<!-- kition-family:end -->
 
 ## License
 
-The code is Apache-2.0 ([LICENSE](LICENSE)). Each font keeps its own license,
-linked in the table above: Droid Sans Fallback is Apache-2.0, every other font is the SIL Open Font
-License 1.1.
+The code is Apache-2.0 ([LICENSE](LICENSE)). Each resource keeps its own license, linked in the tables
+above: Droid Sans Fallback is Apache-2.0, every other font is the SIL Open Font License 1.1, and the
+recordings are CC0 1.0.
