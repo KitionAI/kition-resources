@@ -8,7 +8,8 @@ name: Publish
 # A resource has a version of its own, in its resource.json, that rises when a file of it changes: a
 # run publishes what npm lacks, which is nothing most of the time, and stops before it publishes
 # anything when npm has a version with other files. Run again after a failure, it publishes what is
-# left. kition-sdk's tools/publish-resources.mjs does the work.
+# left. kition-sdk's tools/publish-resources.mjs does the work, after this repository's tests: npm takes
+# nothing back, so a file with the wrong license or without its authors stops here.
 #
 # Started by hand only (Actions tab, or gh workflow run publish.yml). Inputs: scope (default @kition;
 # any other, such as @kitionstage, is a rehearsal and publishes with the secret NPM_TOKEN_STAGE);
@@ -53,6 +54,9 @@ jobs:
         with:
           node-version: '24.22.1'
           registry-url: https://registry.npmjs.org
+      - name: Check every resource
+        run: cargo test --locked
+        working-directory: kition-resources
       - name: Publish what npm lacks
         env:
           KITION_NPM_SCOPE: ${{ inputs.scope || '@kition' }}
