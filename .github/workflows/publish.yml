@@ -8,7 +8,7 @@ name: Publish
 # A resource has a version of its own, in its resource.json, that rises when a file of it changes: a
 # run publishes what npm lacks, which is nothing most of the time, and stops before it publishes
 # anything when npm has a version with other files. Run again after a failure, it publishes what is
-# left. kition-sdk's tools/publish-resources.mjs does the work, after this repository's tests: npm takes
+# left. kition-base's tools/publish-resources.mjs does the work, after this repository's tests: npm takes
 # nothing back, so a file with the wrong license or without its authors stops here.
 #
 # Started by hand only (Actions tab, or gh workflow run publish.yml). Inputs: scope (default @kition;
@@ -44,12 +44,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: kition-resources
-      - name: Check out kition-sdk, for its tools
+      - name: Check out kition-base, for its tools
         uses: actions/checkout@v7
         with:
-          repository: KitionAI/kition-sdk
+          repository: KitionPkg/kition-base
           ref: main
-          path: kition-sdk
+          path: kition-base
       - uses: actions/setup-node@v7
         with:
           node-version: '24.22.1'
@@ -64,4 +64,4 @@ jobs:
           HOW: ${{ inputs.publish && '--provenance' || '--dry-run' }}
         run: |
           set -euo pipefail
-          node kition-sdk/tools/publish-resources.mjs --from kition-resources --registry https://registry.npmjs.org/ "$HOW" | tee -a "$GITHUB_STEP_SUMMARY"
+          node kition-base/tools/publish-resources.mjs --from kition-resources --registry https://registry.npmjs.org/ "$HOW" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,5 @@
 //! Every folder `<kind>/<name>` is one group: its files, what its `resource.json` says and its licence's
-//! text. kition-sdk's tools/publish-resources.mjs makes an npm package of each.
+//! text. kition-base's tools/publish-resources.mjs makes an npm package of each.
 
 use std::path::{Path, PathBuf};
 
