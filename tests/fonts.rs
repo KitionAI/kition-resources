@@ -156,6 +156,14 @@ fn sample(script: &str) -> &'static str {
         // Emoji: faces, hands, objects, symbols, and the regional indicators flags are made of (no
         // variation selectors: they select a glyph, they have none).
         "Zsye" => "😀😂🥰👍👋🎉🚀✅❌⭐☕🔥💡📌🗂🇨🇳🇺🇸",
+        // Thai: consonants, vowels and tone marks above and below, digits and the baht sign.
+        "Thai" => "กขคงจฉชซญฎฏฐณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ ะาำิีึืุู เแโใไ ่้๊๋์ๆฯ ๐๑๒๓๔๕๖๗๘๙ ฿",
+        // Devanagari: letters, vowel signs, the virama and nasal signs, digits and the danda.
+        "Deva" => "अआइईउऊऋएऐओऔ कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह ािीुूृेैोौ ्ंँः ०१२३४५६७८९ ।॥",
+        // Signs: the one that every symbol face has. What each is here for is checked below.
+        "Zsym" => "⎔",
+        // Mathematics: operators, relations, arrows, fences and the letters of its alphabets.
+        "Zmth" => "∀∂∃∅∇∈∉∋∏∐∑−∓∗√∛∝∞∠∣∥∧∨∩∪∫∬∭∮∴∵∼≅≈≌≠≡≤≥≪≫⊂⊃⊆⊇⊕⊗⊙⊥⋮⋯⋱ ⟨⟩⌈⌉⌊⌋ ←→⇐⇒⇔↦ 𝐀𝑥𝒜𝔄𝔸ℝℂℕℤℚ αβγπΩ",
         other => panic!("no sample for script {other}"),
     }
 }
@@ -188,6 +196,33 @@ fn every_font_covers_the_scripts_it_is_listed_for() {
             chars.chars().all(|c| face.glyph_index(c).is_some())
         });
         assert!(covered, "no other {script} face has {chars}, which {file} lacks");
+    }
+}
+
+/// Signs are spread over the symbol faces: what each of them is here for.
+#[test]
+fn the_symbol_faces_have_the_signs_they_are_here_for() {
+    for (file, signs) in [
+        ("fonts/noto-sans-symbols-2/NotoSansSymbols2-Regular.ttf", "✦✧✱✿❍➤➜➔☉★☆☑☒☐✓✔✕✗✘✉✂◢◣◤◥◆◇■□▲△▶▷●○◎♠♣♥♦"),
+        ("fonts/noto-sans-symbols/NotoSansSymbols-Variable.ttf", "①⑳⑴⑽⒈⒑⒛⓪ⓐⒶ❶❿⚙⚓♪♫♭♯ⅠⅡⅫⅰⅱ"),
+    ] {
+        let bytes = read(file);
+        let face = ttf_parser::Face::parse(&bytes, 0).unwrap();
+        let missing: String = signs.chars().filter(|&c| face.glyph_index(c).is_none()).collect();
+        assert!(missing.is_empty(), "{file} lacks {missing}");
+    }
+}
+
+/// A formula is set by the measures of its font's `MATH` table.
+#[test]
+fn the_maths_face_has_the_measures_of_formulas() {
+    let maths: Vec<_> = all_fonts().into_iter().filter(|font| font.scripts.contains(&"Zmth")).collect();
+    assert!(!maths.is_empty());
+    for font in maths {
+        let bytes = read(font.file);
+        let face = ttf_parser::Face::parse(&bytes, 0).unwrap();
+        let math = face.tables().math.unwrap_or_else(|| panic!("{} has no MATH table", font.file));
+        assert!(math.constants.is_some() && math.variants.is_some(), "{}", font.file);
     }
 }
 

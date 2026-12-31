@@ -47,6 +47,11 @@ these folders. A new or changed resource is published before the kits that use i
 | BIZ UDMincho | Regular | Japanese, with half-width katakana (serif; Mincho) | [OFL-1.1](fonts/biz-udmincho/OFL.txt) |
 | Shippori Mincho | Regular | Japanese document text, without half-width katakana (old-style serif; Mincho) | [OFL-1.1](fonts/shippori-mincho/OFL.txt) |
 | Noto Sans Arabic | Regular (variable: weight, width) | Arabic, Persian, Urdu (sans) | [OFL-1.1](fonts/noto-sans-arabic/OFL.txt) |
+| Noto Sans Symbols 2 | Regular | Signs: stars, arrows, check marks, geometric shapes, chess, cards | [OFL-1.1](fonts/noto-sans-symbols-2/OFL.txt) |
+| Noto Sans Symbols | Regular (variable: weight) | Signs: numbers in circles and parentheses, technical signs, Roman numerals | [OFL-1.1](fonts/noto-sans-symbols/OFL.txt) |
+| Noto Sans Math | Regular | Formulas: mathematical signs and letters, with the measures formulas are set by (`MATH` table) | [OFL-1.1](fonts/noto-sans-math/OFL.txt) |
+| Noto Sans Thai | Regular (variable: weight, width) | Thai (sans) | [OFL-1.1](fonts/noto-sans-thai/OFL.txt) |
+| Noto Sans Devanagari | Regular (variable: weight, width) | Hindi, Marathi, Nepali and other languages in Devanagari (sans) | [OFL-1.1](fonts/noto-sans-devanagari/OFL.txt) |
 | NanumGothic | Regular | Korean Hangul, all 11,172 syllables; no Hanja (sans) | [OFL-1.1](fonts/nanum-gothic/OFL.txt) |
 | Inter (static) | Regular, Medium, Semi Bold, Bold, Italic: one file each, for an engine that reads no variable font | Latin, Cyrillic, Greek (sans) | [OFL-1.1](fonts/inter-static/OFL.txt) |
 | JetBrains Mono (static) | Regular | Latin, Cyrillic, Greek (monospace) | [OFL-1.1](fonts/jetbrains-mono-static/OFL.txt) |

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "title": "Noto Sans Symbols 2",
+  "authors": "Monotype Design Team and the Noto Project Authors",
+  "source": "https://github.com/notofonts/symbols",
+  "license": {
+    "id": "OFL-1.1",
+    "text": "OFL.txt"
+  }
+}
