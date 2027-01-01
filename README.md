@@ -56,9 +56,9 @@ these folders. A new or changed resource is published before the kits that use i
 | Inter (static) | Regular, Medium, Semi Bold, Bold, Italic: one file each, for an engine that reads no variable font | Latin, Cyrillic, Greek (sans) | [OFL-1.1](fonts/inter-static/OFL.txt) |
 | JetBrains Mono (static) | Regular | Latin, Cyrillic, Greek (monospace) | [OFL-1.1](fonts/jetbrains-mono-static/OFL.txt) |
 | Noto Serif | Regular | Latin, Cyrillic, Greek (serif) | [OFL-1.1](fonts/noto-serif/OFL.txt) |
-| Noto Sans SC | Regular | Simplified Chinese (sans), for Photo | [OFL-1.1](fonts/noto-sans-sc/OFL.txt) |
-| Source Sans 3 | Regular, Italic, Semibold, Bold | Latin, Cyrillic, Greek (sans), for the default styles of Doc, Layout and Vector | [OFL-1.1](fonts/source-sans-3/OFL.txt) |
-| Source Serif 4 | Regular, Italic, Semibold, Bold, Bold Italic | Latin, Cyrillic, Greek (serif), for the same | [OFL-1.1](fonts/source-serif-4/OFL.txt) |
+| Noto Sans SC | Regular | Simplified Chinese (sans), for Photo and Design | [OFL-1.1](fonts/noto-sans-sc/OFL.txt) |
+| Source Sans 3 | Regular, Italic, Semibold, Bold | Latin, Cyrillic, Greek (sans), for the default styles of Doc | [OFL-1.1](fonts/source-sans-3/OFL.txt) |
+| Source Serif 4 | Regular, Italic, Semibold, Bold, Bold Italic | Latin, Cyrillic, Greek (serif), for Doc and Design | [OFL-1.1](fonts/source-serif-4/OFL.txt) |
 
 Each font's license file sits next to it in `fonts/<family>/`; Droid Sans Fallback also keeps its
 upstream `NOTICE`. `fonts/manifest.txt` lists every font file, one per line, with its family, style,
@@ -101,8 +101,8 @@ it; the license test lists that exception by file. The OFL reserves the name "Na
 - Only open licenses whose terms are proven by the source: Apache-2.0, OFL-1.1, or MIT for a font, CC0-1.0 for
   a recording.
 - Nothing from Adobe or derived from its designs, but for these four, each by the owner's decision: Shippori
-  Mincho, Noto Sans SC (which Photo uses), Source Sans 3 and Source Serif 4 (which Doc, Layout and Vector
-  use). So no Source Han and no Noto CJK, which is Source Han renamed. The test that checks names lists the
+  Mincho, Noto Sans SC (which Photo and Design use), Source Sans 3 (which Doc uses) and Source Serif 4 (which Doc
+  and Design use). So no Source Han and no Noto CJK, which is Source Han renamed. The test that checks names lists the
   four by file and name. A kit that wants none of them names none.
 - Every font has a manifest line, its license file next to it, and an attribution row.
 
